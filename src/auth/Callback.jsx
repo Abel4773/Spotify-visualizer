@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from "react";
+import { SPOTIFY_CONFIG } from "../config";
 
-const CLIENT_ID = "e984f3cd8e94491fa06b475e99aad002";
-const REDIRECT_URI = "http://127.0.0.1:5173/callback";
-const TOKEN_ENDPOINT = "https://accounts.spotify.com/api/token";
+const { CLIENT_ID, REDIRECT_URI, TOKEN_ENDPOINT } = SPOTIFY_CONFIG;
+const HOME = import.meta.env.BASE_URL;
 
 export default function Callback() {
   const hasProcessed = useRef(false);
@@ -18,14 +18,14 @@ export default function Callback() {
     if (error) {
       console.error("Authorization error:", error);
       alert(`Authorization failed: ${error}`);
-      window.location.href = "/";
+      window.location.href = HOME;
       return;
     }
 
     if (!code || !codeVerifier) {
       console.error("Missing code or PKCE verifier");
       alert("Missing code or PKCE verifier. Please log in again.");
-      window.location.href = "/";
+      window.location.href = HOME;
       return;
     }
 
@@ -63,16 +63,16 @@ export default function Callback() {
           
           // CRITICAL FIX: Use window.location.href instead of navigate()
           // This forces a full page reload, ensuring App.jsx re-reads the token
-          window.location.href = "/";
+          window.location.href = HOME;
         } else {
           console.error("Failed to get access token:", data);
           alert(`Failed to get access token: ${data.error_description || data.error}`);
-          window.location.href = "/";
+          window.location.href = HOME;
         }
       } catch (e) {
         console.error("Token request failed", e);
         alert("Token request failed. Please try logging in again.");
-        window.location.href = "/";
+        window.location.href = HOME;
       }
     };
 

@@ -1,7 +1,9 @@
 // config.js - Centralized configuration
 export const SPOTIFY_CONFIG = {
   CLIENT_ID: "e984f3cd8e94491fa06b475e99aad002", // Replace with your client ID
-  REDIRECT_URI: "http://127.0.0.1:5173/callback",
+  // Follows wherever the app is served (dev: http://127.0.0.1:5173/callback, portfolio: /visualizer/callback).
+  // Every origin used must be listed as a Redirect URI in the Spotify developer dashboard.
+  REDIRECT_URI: `${window.location.origin}${import.meta.env.BASE_URL}callback`,
   AUTH_ENDPOINT: "https://accounts.spotify.com/authorize",
   TOKEN_ENDPOINT: "https://accounts.spotify.com/api/token",
   SCOPES: [

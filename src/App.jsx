@@ -17,6 +17,9 @@ function App() {
     }
   });
 
+  // Microphone-only mode: the visuals without signing in to Spotify.
+  const [micOnly, setMicOnly] = useState(false);
+
   // Audio analyzer hook
   const {
     micAnalyzer,
@@ -65,6 +68,7 @@ function App() {
       // Ignore localStorage errors
     }
     if (player) player.disconnect();
+    setMicOnly(false);
     setToken(null); // This will trigger re-render to show login
   };
 
@@ -84,7 +88,7 @@ function App() {
       <Route
         path="/"
         element={
-          token ? (
+          token || micOnly ? (
             <MainVisualizerView
               // Audio data
               audioData={audioData}
@@ -113,11 +117,12 @@ function App() {
               onNextTrack={nextTrack}
               onPreviousTrack={previousTrack}
               onLogout={logout}
+              spotifyConnected={!!token}
 
               player={player}
             />
           ) : (
-            <Login />
+            <Login onMicOnly={() => setMicOnly(true)} />
           )
         }
       />

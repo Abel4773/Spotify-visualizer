@@ -1,17 +1,7 @@
 import React from "react";
+import { SPOTIFY_CONFIG } from "../config";
 
-const CLIENT_ID = "e984f3cd8e94491fa06b475e99aad002"; // Use YOUR client id!
-const REDIRECT_URI = "http://127.0.0.1:5173/callback";
-const AUTH_ENDPOINT = "https://accounts.spotify.com/authorize";
-
-// Updated scopes - removed ones that might be causing issues
-const SCOPES = [
-  "streaming",
-  "user-read-email", 
-  "user-read-private",
-  "user-read-playback-state",
-  "user-modify-playback-state"
-];
+const { CLIENT_ID, REDIRECT_URI, AUTH_ENDPOINT, SCOPES } = SPOTIFY_CONFIG;
 
 // PKCE helpers
 function generateRandomString(length) {
@@ -41,7 +31,7 @@ async function pkceChallengeFromVerifier(verifier) {
   return base64urlencode(hashed);
 }
 
-const Login = () => {
+const Login = ({ onMicOnly }) => {
   const handleLogin = async () => {
     // Clear any existing tokens first
     localStorage.removeItem("spotify_token");
@@ -97,8 +87,25 @@ const Login = () => {
       >
         🎧 Login with Spotify
       </button>
+      <div style={{ marginTop: "16px" }}>
+        <button
+          onClick={onMicOnly}
+          style={{
+            fontSize: "1rem",
+            padding: "12px 24px",
+            background: "transparent",
+            color: "white",
+            border: "2px solid rgba(255,255,255,0.6)",
+            borderRadius: "25px",
+            cursor: "pointer",
+            fontWeight: "bold"
+          }}
+        >
+          🎤 Try it with your microphone
+        </button>
+      </div>
       <div style={{ marginTop: "20px", fontSize: "12px", opacity: 0.6 }}>
-        <p>This app requires Spotify Premium for playback control</p>
+        <p>No account needed for the microphone. Spotify playback control needs Premium and an approved account.</p>
       </div>
     </div>
   );

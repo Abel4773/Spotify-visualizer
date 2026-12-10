@@ -9,7 +9,8 @@ function SpotifyControlPanel({
   onTransferPlayback,
   onTogglePlayback,
   onNextTrack,
-  onPreviousTrack
+  onPreviousTrack,
+  connected = true
 }) {
   // XP Button style
   const xpButtonStyle = {
@@ -76,7 +77,16 @@ function SpotifyControlPanel({
             </div>
           )}
           
-          {!deviceId ? (
+          {!connected ? (
+            <p style={{
+              color: "#666",
+              margin: "0 0 12px 0",
+              fontSize: '11px',
+              fontFamily: 'Tahoma, sans-serif'
+            }}>
+              Not signed in to Spotify. The visuals follow your microphone; use Back to sign in for playback control.
+            </p>
+          ) : !deviceId ? (
             <p style={{ 
               color: "#666", 
               margin: "0 0 12px 0",

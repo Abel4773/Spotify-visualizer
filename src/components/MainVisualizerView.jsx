@@ -32,7 +32,8 @@ function MainVisualizerView({
   onTogglePlayback,
   onNextTrack,
   onPreviousTrack,
-  onLogout
+  onLogout,
+  spotifyConnected
 }) {
   const [showControls, setShowControls] = useState(true);
 
@@ -167,6 +168,7 @@ function MainVisualizerView({
               onTogglePlayback={onTogglePlayback}
               onNextTrack={onNextTrack}
               onPreviousTrack={onPreviousTrack}
+              connected={spotifyConnected}
             />
 
             {/* Audio Control Panel */}
@@ -195,7 +197,7 @@ function MainVisualizerView({
                 boxShadow: '1px 1px 0px rgba(255,255,255,0.8) inset, -1px -1px 0px rgba(0,0,0,0.2) inset'
               }}
             >
-              Logout
+              {spotifyConnected ? 'Logout' : 'Back'}
             </button>
           </div>
         </div>
