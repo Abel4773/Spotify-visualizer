@@ -80,7 +80,7 @@ const Login = () => {
         🎵 Spotify Audio Visualizer
       </h1>
       <p style={{ marginBottom: "30px", opacity: 0.8 }}>
-        Experience your music with real-time 3D visualization powered by Spotify's Audio Analysis API
+        Real-time visuals that react to the music you play, picked up through your microphone or system audio
       </p>
       <button 
         onClick={handleLogin} 

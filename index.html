@@ -9,7 +9,12 @@
   <body>
     <div id="root"></div>
     
-    <!-- Spotify Web Playback SDK -->
+    <!-- Spotify Web Playback SDK. The SDK calls window.onSpotifyWebPlaybackSDKReady as soon as it
+         loads, which can be before React mounts, so define a placeholder first. useSpotifyPlayer
+         replaces it, or starts straight away if window.Spotify already exists. -->
+    <script>
+      window.onSpotifyWebPlaybackSDKReady = function () {};
+    </script>
     <script src="https://sdk.scdn.co/spotify-player.js"></script>
     
     <!-- Butterchurn CDN -->
